@@ -1,46 +1,46 @@
 /***** Quran json Types *****/
 
 export class Surah {
-    id: number;             // id of surah
-    name: string;           // name of surah (in arabic)
-    type: 'مكية' | 'مدنية';   // type of surah
-    total: number;          // total numbers of surah's ayahs
-    ayahs: Ayah[];          // ayahs list
+    id: number;                // Unique ID of the Surah (1 to 114)
+    name: string;              // Name of the Surah in Arabic
+    type: 'مكية' | 'مدنية';      // Revelation type: Meccan ('مكية') or Medinan ('مدنية')
+    total: number;             // Total number of Ayahs in this Surah
+    ayahs: Ayah[];             // Array of Ayah objects containing text and metadata
 }
 
 export class Ayah {
-    id: number;             // id of ayah
-    text: string;           // ayah's Arabic text (with tashkeel)
-    text_simple: string;    // ayah's Arabic text (no tashkeel)
-    text_en: string;        // ayah's English text (transliteration)
-    tafsir: string;         // tafsir (arabic explanation of ayah's text)
-    part?: number;          // juz' (defines where new juz' starts)
-    hizb?: number;          // hizb (defines where new hizb starts)
-    sajda?: boolean;        // sajda (defines when is sajda)
+    id: number;                // Sequential ID of the Ayah within the Surah
+    text: string;              // Arabic text with diacritics (Tashkeel)
+    text_simple: string;       // Plain Arabic text without diacritics for easier search indexing
+    text_en: string;           // English transliteration text
+    tafsir: string;            // Arabic textual explanation (Tafsir) of the Ayah
+    part?: number;             // Optional: Indicates the start of a new Juz' (1 to 30)
+    hizb?: number;             // Optional: Indicates the start of a new Hizb (1 to 60)
+    sajda?: boolean;           // Optional: True if this Ayah is an Ayah of Sajda
 }
-
 
 // Usage :
 const surahs: Surah[] = quran.json;
 
+
 /***** Hadith Books json Types *****/
 
 export class HadithsBook {
-    id: number;                 // id of book
-    title: string;              // arabic title of book
-    total: number;              // total number of hadiths in the book
-    chapters: HadithsChapter[]; // list of book chapters
+    id: number;                 // Unique ID of the Hadith book
+    title: string;              // Arabic title of the book
+    total: number;              // Total number of Hadiths contained
+    chapters: HadithsChapter[]; // Array of chapters belonging to this book
 }
 
 export interface HadithsChapter {
-    id: number;                 // id of chapter
-    title: string;              // arabic title of chapter
-    hadiths: Hadith[];          // list of chapter hadiths
+    id: number;                 // Unique ID of the chapter within this book
+    title: string;              // Arabic title of the chapter
+    hadiths: Hadith[];          // Array of Hadiths belonging to this chapter
 }
 
 export interface Hadith {
-    id: number;                 // id number of hadith (sequential)
-    text: string;               // hadith arabic text
+    id: number;                 // Global sequential ID across the entire book
+    text: string;               // Full Arabic text of the Hadith
 }
 
 // Usage :
