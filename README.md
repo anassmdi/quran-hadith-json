@@ -2,13 +2,13 @@
 
 ## Content
 
-> quran.json : Contains the complete list of all 114 Surahs with detailed Ayah metadata.
+quran.json : Contains the complete list of all 114 Surahs with detailed Ayah metadata.
 
-> the_9_books.json : Contains the major compilations of Hadith (Sahih al-Bukhari, Sahih Muslim, Sunan an-Nasa'i, etc.) fully categorized by book and chapter.
+the_9_books.json : Contains the major compilations of Hadith (Sahih al-Bukhari, Sahih Muslim, Sunan an-Nasa'i, etc.) fully categorized by book and chapter.
 
-> forties.json: Contains the specialized collections: Hadith al-Nawawi and Hadith Qudsi.
+forties.json: Contains the specialized collections: Hadith al-Nawawi and Hadith Qudsi.
 
-> other_books.json : Contains additional famous compilations of Hadith that complement the primary nine collections.
+other_books.json : Contains additional famous compilations of Hadith that complement the primary nine collections.
 
 ## Usage (type.ts)
 
